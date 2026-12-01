@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Death By Lethal Injection | Alexis Santos</title>
+
+  <style>
+    :root {
+      --navy: #053747;
+      --ink: #092c3b;
+      --teal: #087078;
+      --rule: #16888c;
+      --aqua: #d5ebed;
+      --mist: #edf6f6;
+      --ivory: #f7f6f1;
+      --white: #fffdf8;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 650px);
+      margin: 16px auto;
+      background: var(--ivory);
+    }
+
+    h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
+    a { color: inherit; text-underline-offset: 3px; }
+    svg { display: block; }
+
+    :focus-visible {
+      outline: 3px solid var(--rule);
+      outline-offset: 3px;
+    }
+
+    .masthead, .question, .argument {
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .masthead {
+      padding: 24px 28px 26px;
+      text-align: center;
+    }
+
+    .byline {
+      display: grid;
+      grid-template-columns: auto minmax(12px, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: clamp(.65rem, 2.05vw, .86rem);
+    }
+
+    .byline i {
+      height: 2px;
+      background: #38b7ba;
+    }
+
+    .subtitle {
+      color: var(--aqua);
+      font: italic 700 clamp(1.7rem, 6vw, 3rem)/1 Georgia, serif;
+    }
+
+    h1 {
+      margin-top: 6px;
+      font: 700 clamp(1.5rem, 7vw, 3.45rem)/1 Georgia, serif;
+      letter-spacing: -.025em;
+    }
+
+    section, footer { padding: 20px 20px 24px; }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: clamp(1.2rem, 4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1 0 16px;
+      height: 2px;
+      background: var(--rule);
+    }
+
+    h3 { font-size: 1.16rem; line-height: 1.15; }
+
+    .two-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .panel { padding: 17px; background: var(--aqua); }
+
+    .definition h3, .constitution h3 {
+      font-size: clamp(1.05rem, 3.4vw, 1.65rem);
+      letter-spacing: -.035em;
+    }
+
+    .book-icon {
+      width: 55px;
+      height: 44px;
+      margin-bottom: 12px;
+      color: var(--teal);
+    }
+
+    .constitution {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #eeede5;
+    }
+
+    .constitution::before {
+      content: "VIII";
+      position: absolute;
+      z-index: -1;
+      top: 2px;
+      right: 8px;
+      color: #bcd8d8;
+      font: 700 clamp(4rem, 16vw, 7.4rem)/1 Georgia, serif;
+    }
+
+    .constitution h3 { margin-top: 27px; }
+    .eyebrow { margin: 6px 0 10px; font-size: .86rem; }
+    .credit { display: block; margin-top: 9px; font-size: .78rem; }
+
+    blockquote {
+      margin-top: 9px;
+      padding-left: 11px;
+      border-left: 2px solid var(--teal);
+    }
+
+    .question {
+      padding: 14px 20px;
+      border-block: 2px solid var(--ivory);
+      text-align: center;
+      font-size: clamp(1rem, 3.5vw, 1.35rem);
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .map-section, .medical { background: var(--aqua); }
+    #us-map { width: 100%; height: auto; }
+
+    .state {
+      fill: var(--teal);
+      stroke: var(--aqua);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+      cursor: pointer;
+    }
+
+    .state.active, .state:focus-visible {
+      fill: var(--navy);
+      stroke: #fff;
+      stroke-width: 2;
+    }
+
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 8px 0 12px;
+      font-size: .83rem;
+    }
+
+    .map-hint {
+      background: var(--mist);
+      border-radius: 30px;
+      padding: 5px 11px;
+      font-style: italic;
+    }
+
+    select {
+      max-width: 100%;
+      padding: 4px;
+      font: inherit;
+      color: inherit;
+    }
+
+    .state-details {
+      min-height: 94px;
+      padding: 12px 15px;
+      border-left: 3px solid var(--teal);
+      background: var(--white);
+    }
+
+    .state-details p { margin-top: 3px; }
+
+    .syringe {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) 52px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .plunger, .needle {
+      position: relative;
+      background: var(--teal);
+    }
+
+    .plunger { height: 13px; }
+    .plunger::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -17px;
+      width: 7px;
+      height: 47px;
+      border-radius: 8px;
+      background: var(--teal);
+    }
+
+    .needle { height: 2px; }
+    .needle::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 0;
+      width: 14px;
+      height: 12px;
+      background: var(--teal);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .barrel {
+      min-width: 0;
+      padding: 16px 10px 10px;
+      border: 3px solid var(--teal);
+      border-left-width: 7px;
+      border-radius: 9px 21px 21px 9px;
+      background: var(--white);
+    }
+
+    .chart-row, .chart-axis {
+      display: grid;
+      grid-template-columns: minmax(0, 7.4rem) minmax(0, 1fr) 3.45rem;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-row {
+      margin-bottom: 9px;
+      font-size: clamp(.72rem, 2.3vw, .87rem);
+    }
+
+    .track { height: 14px; background: var(--mist); }
+    .bar { display: block; height: 100%; background: #6e939a; }
+    .bar.featured { background: var(--teal); }
+    .value { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .axis-ticks {
+      grid-column: 2;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #7d979c;
+      font-size: .7rem;
+    }
+
+    .medical .panel {
+      background: #c1e0e2;
+      border-radius: 7px;
+    }
+
+    .reveal {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 165px;
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      background: var(--navy);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .photo-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) blur(10px);
+    }
+
+    .reveal[aria-pressed="true"] .photo-art {
+      filter: grayscale(1);
+    }
+
+    .reveal-label {
+      position: relative;
+      align-self: end;
+      margin: 9px;
+      padding: 4px 9px;
+      border-radius: 24px;
+      background: var(--white);
+      font-size: .76rem;
+      font-style: italic;
+    }
+
+    @media (hover: hover) {
+      .reveal:hover .photo-art { filter: grayscale(1); }
+    }
+
+    .argument h2::after { background: var(--aqua); }
+
+    .argument p {
+      padding: 14px;
+      border-radius: 5px;
+      background: var(--ivory);
+      color: var(--ink);
+    }
+
+    footer { font-size: .87rem; }
+    footer ol { margin: 0; padding-left: 20px; }
+
+    @media (max-width: 460px) {
+      main { margin-block: 0; }
+      .masthead, section, footer { padding-inline: 14px; }
+      .two-panel { grid-template-columns: 1fr; }
+      .constitution h3 { margin-top: 10px; }
+      .syringe { grid-template-columns: 14px minmax(0, 1fr) 20px; }
+      .chart-row, .chart-axis {
+        grid-template-columns: minmax(0, 5.4rem) minmax(0, 1fr) 2.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <header class="masthead">
+    <div class="byline">
+      <span>Alexis Santos</span>
+      <i aria-hidden="true"></i>
+      <span>Information and Media Studies</span>
+    </div>
+    <p class="subtitle">Death By</p>
+    <h1>LETHAL INJECTION</h1>
+  </header>
+
+  <section aria-labelledby="background-title">
+    <h2 id="background-title">Background</h2>
+
+    <div class="two-panel">
+      <article class="panel definition">
+        <svg class="book-icon" viewBox="0 0 64 50" aria-hidden="true"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 9C24 3 14 3 6 6v33c9-3 18-2 26 4
+                   8-6 17-7 26-4V6c-8-3-18-3-26 3v34"/>
+          <path d="M6 12H2v33c10-4 21-3 30 2
+                   9-5 20-6 30-2V12h-4"/>
+        </svg>
+        <h3>Lethal injection</h3>
+        <p class="eyebrow"><i>LEE-thuhl in-JEK-shuhn</i> · <i>noun</i></p>
+        <p>“An injection of a drug that kills someone, especially as a
+          punishment for committing a crime.”</p>
+        <a class="credit" href="#source-definition">Source 2</a>
+      </article>
+
+      <article class="panel constitution">
+        <h3>The Eighth Amendment</h3>
+        <p class="eyebrow"><i>U.S. Constitution</i></p>
+        <blockquote>
+          Excessive bail shall not be required, nor excessive fines imposed,
+          nor cruel and unusual punishments inflicted.
+        </blockquote>
+        <a class="credit" href="#source-amendment">Source 1</a>
+      </article>
+    </div>
+  </section>
+
+  <p class="question">Does lethal injection violate the Eighth Amendment?</p>
+
+  <section class="map-section" aria-labelledby="map-title">
+    <h2 id="map-title">Lethal Injection Method by State</h2>
+    <p id="map-loading" role="status">Loading state map…</p>
+
+    <svg id="us-map" viewBox="0 0 975 610" role="group"
+         aria-label="Interactive map of the 50 United States" hidden></svg>
+
+    <div class="map-controls">
+      <label>
+        State
+        <select id="state-picker">
+          <option value="">Choose a state</option>
+        </select>
+      </label>
+      <span id="map-hint" class="map-hint">Hover or tap a state</span>
+    </div>
+
+    <div class="state-details" aria-live="polite" aria-atomic="true">
+      <h3 id="state-name">State details</h3>
+      <p id="state-status">Choose a state to see its details.</p>
+      <p id="state-method" hidden></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="chart-title">
+    <h2 id="chart-title">Botched Executions by Method</h2>
+    <p>Percentage of executions classified as botched within each method</p>
+
+    <div class="syringe">
+      <div class="plunger" aria-hidden="true"></div>
+      <div class="barrel">
+        <div id="chart"></div>
+        <div class="chart-axis" aria-hidden="true">
+          <div class="axis-ticks"><span>0%</span><span>4%</span><span>8%</span></div>
+        </div>
+      </div>
+      <div class="needle" aria-hidden="true"></div>
+    </div>
+
+    <p class="credit">All methods combined: <strong id="overall-rate"></strong></p>
+    <!-- EDIT HERE: Replace the bracketed text with the source and date range. -->
+    <small class="credit">[Chart source and date range]</small>
+  </section>
+
+  <section class="medical" aria-labelledby="medical-title">
+    <h2 id="medical-title">Medical Community Responses</h2>
+    <div class="panel">
+      <!-- EDIT HERE: Add your sourced quote and attribution. -->
+      <blockquote>[Add your quote from the medical community.]</blockquote>
+      <small class="credit">[Speaker, credentials, and source]</small>
+    </div>
+  </section>
+
+  <section aria-labelledby="cases-title">
+    <h2 id="cases-title">Past Executions</h2>
+
+    <div class="two-panel">
+      <figure>
+        <button id="photo-button" class="reveal" type="button"
+                aria-label="Keep case image revealed"
+                aria-pressed="false">
+
+          <svg id="photo-placeholder" class="photo-art" viewBox="0 0 400 240"
+               preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="240" fill="#cbd8df"/>
+            <rect y="199" width="400" height="41" fill="#84969d"/>
+            <path d="M39 95 200 28 361 95Z" fill="#3d5965"/>
+            <rect x="54" y="95" width="292" height="101" fill="#e8e5d8"/>
+            <path d="M78 104h27v90H78zm55 0h27v90h-27zm54 0h27v90h-27z
+                     m54 0h27v90h-27zm55 0h27v90h-27z" fill="#5d7075"/>
+            <path d="M48 195h304v8H48zm-15 8h334v8H33z" fill="#6b7d84"/>
+          </svg>
+
+          <img id="case-photo" class="photo-art" alt="" hidden>
+          <span id="photo-label" class="reveal-label" aria-hidden="true">
+            Hover or tap to reveal
+          </span>
+        </button>
+
+        <!-- EDIT HERE: Add your photo caption and credit. -->
+        <figcaption class="credit">[Photo caption and credit]</figcaption>
+      </figure>
+
+      <article class="panel">
+        <h3>Witness Testimony</h3>
+        <!-- EDIT HERE: Add your case, testimony, and citation. -->
+        <p class="eyebrow">[Name of case and date]</p>
+        <blockquote>[Add your sourced witness testimony.]</blockquote>
+        <small class="credit">[Witness and source]</small>
+      </article>
+    </div>
+  </section>
+
+  <section class="argument" aria-labelledby="argument-title">
+    <h2 id="argument-title">Argument</h2>
+    <!-- EDIT HERE: Add your claim and connect it to your evidence. -->
+    <p>[Your argument]</p>
+  </section>
+
+  <footer aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ol>
+      <li id="source-amendment">U.S. Constitution, Amendment VIII.</li>
+      <li id="source-definition">[Dictionary entry citation]</li>
+      <li>[State data source and as-of date]</li>
+      <li>[Execution data source and date range]</li>
+      <li>[Medical response, witness testimony, and photo sources]</li>
+    </ol>
+  </footer>
+</main>
+
+<script>
+  const stateGroups = [
+    {
+      status: "Death penalty: Yes",
+      method: "Primary method: Lethal injection",
+      states: [
+        "Alabama", "Arizona", "Arkansas", "Florida", "Georgia", "Idaho",
+        "Indiana", "Kansas", "Kentucky", "Louisiana", "Mississippi",
+        "Missouri", "Montana", "Nebraska", "Nevada", "North Carolina",
+        "Ohio", "Oklahoma", "South Carolina", "South Dakota", "Tennessee",
+        "Texas", "Utah", "Wyoming"
+      ]
+    },
+    {
+      status: "Death penalty: No",
+      method: "",
+      states: [
+        "Alaska", "Colorado", "Connecticut", "Delaware", "Hawaii",
+        "Illinois", "Iowa", "Maine", "Maryland", "Massachusetts",
+        "Michigan", "Minnesota", "New Hampshire", "New Jersey",
+        "New Mexico", "New York", "North Dakota", "Rhode Island",
+        "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin"
+      ]
+    },
+    {
+      status: "Execution moratorium",
+      method: "",
+      states: ["California", "Oregon", "Pennsylvania"]
+    }
+  ];
+
+  const stateData = new Map();
+  for (const { status, method, states } of stateGroups) {
+    for (const name of states) stateData.set(name, { status, method });
+  }
+
+  const chartData = [
+    { method: "Lethal injection", botched: 75, total: 1054 },
+    { method: "Lethal gas", botched: 32, total: 593 },
+    { method: "Hanging", botched: 85, total: 2721 },
+    { method: "Electrocution", botched: 84, total: 4374 },
+    { method: "Firing squad", botched: 0, total: 34 }
+  ];
+
+  // EDIT HERE: Put your image URL and a brief description inside the quotes.
+  const photo = { url: "", alt: "" };
+
+  const get = id => document.getElementById(id);
+  const picker = get("state-picker");
+  const rate = (botched, total) => 100 * botched / total;
+  let selectedState = "";
+  let hoveredState = "";
+  let focusedState = "";
+  let shapes;
+
+  for (const name of [...stateData.keys()].sort()) {
+    picker.add(new Option(name, name));
+  }
+
+  function updateMap() {
+    const name = hoveredState || focusedState || selectedState;
+    const entry = stateData.get(name);
+
+    get("state-name").textContent = name || "State details";
+    get("state-status").textContent =
+      entry?.status || "Choose a state to see its details.";
+    get("state-method").textContent = entry?.method || "";
+    get("state-method").hidden = !entry?.method;
+
+    shapes?.classed("active", state => state.properties.name === name);
+    shapes?.attr("aria-pressed", state =>
+      String(state.properties.name === selectedState)
+    );
+  }
+
+  function selectState(name) {
+    selectedState = name;
+    picker.value = name;
+    updateMap();
+  }
+
+  picker.addEventListener("change", () => {
+    hoveredState = "";
+    focusedState = "";
+    selectState(picker.value);
+  });
+
+  const axisMax = 8;
+  for (const { method, botched, total } of chartData) {
+    const percent = rate(botched, total);
+
+    const row = document.createElement("div");
+    row.className = "chart-row";
+
+    const name = document.createElement("span");
+    name.textContent = method;
+
+    const track = document.createElement("div");
+    track.className = "track";
+    track.setAttribute("aria-hidden", "true");
+
+    const bar = document.createElement("span");
+    bar.className = method === "Lethal injection" ? "bar featured" : "bar";
+    bar.style.width = `${100 * percent / axisMax}%`;
+    track.append(bar);
+
+    const value = document.createElement("span");
+    value.className = "value";
+    value.textContent = `${percent.toFixed(2)}%`;
+    value.title = `${botched} of ${total.toLocaleString("en-US")} executions`;
+
+    row.append(name, track, value);
+    get("chart").append(row);
+  }
+
+  const allBotched = chartData.reduce((sum, row) => sum + row.botched, 0);
+  const allTotal = chartData.reduce((sum, row) => sum + row.total, 0);
+  get("overall-rate").textContent =
+    `${rate(allBotched, allTotal).toFixed(2)}% ` +
+    `(${allBotched} of ${allTotal.toLocaleString("en-US")})`;
+
+  const photoButton = get("photo-button");
+  photoButton.addEventListener("click", () => {
+    const reveal = photoButton.getAttribute("aria-pressed") !== "true";
+    photoButton.setAttribute("aria-pressed", String(reveal));
+    get("photo-label").textContent = reveal ? "Tap to blur" : "Hover or tap to reveal";
+  });
+
+  if (photo.url) {
+    const img = get("case-photo");
+    img.alt = photo.alt;
+    img.addEventListener("load", () => {
+      img.hidden = false;
+      get("photo-placeholder").hidden = true;
+    });
+    img.src = photo.url;
+  }
+
+  function loadScript(url) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = url;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
+
+  async function drawMap() {
+    const dataUrl =
+      "https://cdn.jsdelivr.net/npm/us-atlas@3/states-albers-10m.json";
+
+    const [response] = await Promise.all([
+      fetch(dataUrl),
+      loadScript("https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"),
+      loadScript("https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js")
+    ]);
+
+    if (!response.ok) throw new Error("Map data unavailable");
+
+    const atlas = await response.json();
+    const features = topojson.feature(atlas, atlas.objects.states).features
+      .filter(state => stateData.has(state.properties.name));
+
+    shapes = d3.select("#us-map")
+      .selectAll("path")
+      .data(features)
+      .join("path")
+      .attr("class", "state")
+      .attr("d", d3.geoPath())
+      .attr("tabindex", 0)
+      .attr("role", "button")
+      .attr("aria-label", state => state.properties.name)
+      .on("pointerenter", (event, state) => {
+        if (event.pointerType === "touch") return;
+        hoveredState = state.properties.name;
+        updateMap();
+      })
+      .on("pointerleave", () => {
+        hoveredState = "";
+        updateMap();
+      })
+      .on("focus", (event, state) => {
+        focusedState = state.properties.name;
+        updateMap();
+      })
+      .on("blur", () => {
+        focusedState = "";
+        updateMap();
+      })
+      .on("click", (event, state) => selectState(state.properties.name))
+      .on("keydown", (event, state) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectState(state.properties.name);
+        }
+      });
+
+    get("us-map").removeAttribute("hidden");
+    get("map-loading").hidden = true;
+    updateMap();
+  }
+
+  drawMap().catch(() => {
+    get("map-loading").textContent =
+      "The map outline couldn’t load. Use the dropdown to explore the state data.";
+    get("map-hint").hidden = true;
+  });
+</script>
+</body>
+</html>
